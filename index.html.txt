@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <!-- EDITAR: Meta principales - cambiar título y descripción según preferencia -->
+  <meta charset="utf-8" />
+  <title><!-- EDITAR: Title SEO -->Kinesiología - Dra. Nombre Apellido | Recuperá tu movimiento</title>
+  <meta name="description" content="<!-- EDITAR: Meta description -->Kinesiología en [Ciudad]. Atención en rehabilitación, kinesiología respiratoria, deportiva y readaptación física. Turnos presenciales y online." />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="<!-- EDITAR OG -->Kinesiología - Dra. Nombre Apellido" />
+  <meta property="og:description" content="Profesional en kinesiología especializada en rehabilitación y readaptación. Turnos en [Ciudad]." />
+  <meta property="og:image" content="images/og-placeholder.jpg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.tusitio.com/" />
+
+  <!-- Favicon placeholder -->
+  <link rel="icon" href="images/favicon-placeholder.ico" />
+
+  <!-- Opcional: Google Fonts (descomentar y editar si desea usar) -->
+  <!-- <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet"> -->
+
+  <!-- JSON-LD: Organización y Profesional (EDITAR datos) -->
+  <script type="application/ld+json">
+  /* EDITAR: JSON-LD - no eliminar; reemplazar campos con datos reales */
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MedicalBusiness",
+        "name": "<!-- EDITAR: Nombre del consultorio o nombre profesional -->Consultorio Kine Nombre",
+        "description": "Kinesiología y rehabilitación en [Ciudad]. Atención especializada en adultos y niños.",
+        "image": "https://www.tusitio.com/images/hero.jpg",
+        "telephone": "+541112345678",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Calle Falsa 123",
+          "addressLocality": "Ciudad",
+          "addressRegion": "Provincia",
+          "postalCode": "C1000",
+          "addressCountry": "AR"
+        },
+        "url": "https://www.tusitio.com/",
+        "openingHours": ["Mo-Fr 09:00-18:00"],
+        "priceRange": "$$",
+        "sameAs": [
+          "https://www.facebook.com/placeholder",
+          "https://www.instagram.com/placeholder"
+        ]
+      },
+      {
+        "@type": "Person",
+        "name": "Dra. Nombre Apellido",
+        "jobTitle": "Kinesióloga",
+        "description": "Kinesióloga especializada en rehabilitación postural, kinesiología respiratoria y readaptación física.",
+        "telephone": "+541112345678",
+        "alumniOf": "Universidad Ejemplo",
+        "medicalSpecialty": "PhysicalTherapy",
+        "url": "https://www.tusitio.com/",
+        "image": "https://www.tusitio.com/images/profile.jpg"
+      }
+    ]
+  }
+  </script>
+
+  <style>
+  /* ==========================
+     VARIABLES (EDITAR AQUÍ)
+     ========================== */
+  :root{
+    --color-primario: #6AA4BF; /* EDITAR COLOR PRIMARIO */
+    --color-secundario: #F6F9FB; /* fondo suave */
+    --color-acento: #88C0D0; /* acento */
+    --color-texto: #1F2933;
+    --color-muted: #6B7280;
+    --bg: var(--color-secundario);
+    --radius: 12px;
+    --max-width: 1200px;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    --spacing: 16px;
+    --text-size-base: 16px; /* JS: cambiar para accesibilidad */
+  }
+
+  /* Mobile-first base */
+  html { font-size: var(--text-size-base); box-sizing: border-box; }
+  *, *:before, *:after { box-sizing: inherit; }
+  body {
+    margin:0;
+    font-family: var(--font-sans);
+    color: var(--color-texto);
+    background: linear-gradient(180deg, var(--bg), #fff);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.45;
+  }
+  .container{ max-width:var(--max-width); margin:0 auto; padding:calc(var(--spacing) * 1.25); }
+
+  header{
+    background: transparent;
+    position: sticky;
+    top:0;
+    z-index:100;
+    backdrop-filter: blur(6px);
+  }
+  .topbar{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 0; }
+  .brand{ display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit; }
+  .brand img{ width:48px; height:48px; border-radius:8px; object-fit:cover; background:#fff; padding:4px; }
+  nav{ display:flex; gap:12px; align-items:center; }
+  .nav-links{ display:none; flex-direction:column; gap:8px; padding:12px; background:#fff; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,0.06); }
+  .nav-links a{ text-decoration:none; color:var(--color-texto); }
+
+  /* Hero */
+  .hero{
+    display:grid;
+    grid-template-columns: 1fr;
+    gap:16px;
+    align-items:center;
+    padding:calc(var(--spacing) * 2) 0;
+  }
+  .hero .copy h1{ font-size:1.7rem; margin:0 0 8px; }
+  .hero .copy p.lead{ margin:0 0 16px; color:var(--color-muted); }
+  .cta-row{ display:flex; gap:8px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:10px; text-decoration:none; border:none; cursor:pointer;
+  }
+  .btn-primary{ background:var(--color-primario); color:white; }
+  .btn-ghost{ background:transparent; border:1px solid rgba(0,0,0,0.06); color:var(--color-texto); }
+
+  .hero img{ width:100%; height:auto; border-radius:12px; object-fit:cover; background:#eee; }
+
+  /* Grid for main sections */
+  .grid-2{ display:grid; grid-template-columns:1fr; gap:20px; }
+  .card{ background:white; padding:16px; border-radius:var(--radius); box-shadow:0 6px 18px rgba(0,0,0,0.06); }
+
+  /* Services cards */
+  .services{ display:grid; grid-template-columns:1fr; gap:12px; }
+  .service{ display:flex; gap:12px; align-items:flex-start; padding:12px; border-radius:10px; border:1px solid #eef2f6; }
+  .service h3{ margin:0 0 6px; }
+  .badge{ font-size:12px; padding:6px 8px; border-radius:8px; background:var(--color-acento); color:white; }
+
+  /* Testimonials */
+  .testimonials{ display:grid; gap:12px; }
+  .testimonial{ display:flex; gap:12px; align-items:flex-start; }
+
+  /* Table for pricing */
+  table{ width:100%; border-collapse:collapse; }
+  th, td{ padding:8px 12px; border-bottom:1px solid #f2f4f6; text-align:left; }
+
+  /* FAQ */
+  .faq summary{ cursor:pointer; font-weight:600; margin-bottom:6px; }
+
+  /* Forms */
+  form input, form select, form textarea{ width:100%; padding:10px; border-radius:8px; border:1px solid #e6eef3; }
+  form label{ display:block; margin-bottom:6px; font-weight:600; }
+
+  footer{ margin-top:24px; padding:20px 0; color:var(--color-muted); font-size:14px; }
+
+  /* Accessibility controls */
+  .accessibility-controls{ display:flex; gap:8px; align-items:center; }
+
+  /* Responsive: tablets and up */
+  @media(min-width:768px){
+    .nav-links{ display:flex; flex-direction:row; position:static; background:transparent; box-shadow:none; }
+    .hero{ grid-template-columns: 1fr 480px; }
+    .grid-2{ grid-template-columns: 1fr 360px; }
+    .services{ grid-template-columns: 1fr 1fr; }
+    .testimonials{ grid-template-columns: 1fr 1fr; }
+  }
+
+  /* High contrast focus */
+  :focus { outline: 3px solid rgba(100,150,180,0.25); outline-offset:2px; }
+  </style>
+</head>
+<body>
+
+  <!-- SKIP LINK for accessibility -->
+  <a class="skiplink" href="#main-content" style="position:absolute;left:-999px;top:auto;">Saltar al contenido</a>
+
+  <header class="container" role="banner" aria-label="Encabezado principal">
+    <div class="topbar">
+      <a href="#" class="brand" aria-label="Inicio - EDITAR: cambiar enlace">
+        <!-- EDITAR: logo en images/logo.png recomendado 200x200 -->
+        <img src="images/logo-placeholder.png" alt="Logo - Consultorio (reemplazar)" />
+        <div>
+          <strong><!-- EDITAR: Nombre profesional -->Dra. Nombre Apellido</strong>
+          <div style="font-size:13px;color:var(--color-muted)">Kinesióloga | Matr. 12345</div>
+        </div>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <!-- Botones de accesibilidad -->
+        <div class="accessibility-controls" aria-hidden="false">
+          <button class="btn btn-ghost" id="increaseText" aria-label="Aumentar tamaño de texto">A+ </button>
+          <button class="btn btn-ghost" id="decreaseText" aria-label="Disminuir tamaño de texto">A-</button>
+        </div>
+
+        <!-- Navigation links (responsive) -->
+        <div class="nav-links" id="navLinks" role="navigation" aria-label="Enlaces principales">
+          <a href="#inicio">Inicio</a>
+          <a href="#sobre-mi">Sobre mí</a>
+          <a href="#especialidades">Especialidades</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#testimonios">Testimonios</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+
+        <!-- Mobile menu toggle -->
+        <button id="menuBtn" class="btn btn-ghost" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menú">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container" role="main">
+    <!-- HERO / INICIO -->
+    <section id="inicio" class="hero" aria-labelledby="hero-heading">
+      <div class="copy">
+        <h1 id="hero-heading"><!-- EDITAR: Título principal -->Recuperá tu movimiento con cuidado profesional</h1>
+        <p class="lead"><!-- EDITAR: Subtítulo -->Atención personalizada en kinesiología en [Ciudad]. Tratamientos integrales para dolor, rehabilitación y prevención.</p>
+
+        <div class="cta-row" role="group" aria-label="Llamadas a la acción">
+          <!-- EDITAR: enlace de reserva y teléfono/whatsapp -->
+          <a href="#reservas" class="btn btn-primary" id="btnReservar" role="link">Reservar cita</a>
+          <button id="btnWhatsApp" class="btn btn-ghost" aria-label="Enviar WhatsApp">WhatsApp</button>
+        </div>
+
+        <p style="margin-top:12px;color:var(--color-muted)">Atención presencial y online. Turnos para niños, adultos y adultos mayores.</p>
+      </div>
+
+      <div>
+        <!-- EDITAR: imagen de hero en images/hero.jpg - recomendado 1600x900, alt descriptivo -->
+        <img src="images/hero-placeholder.jpg" alt="Kinesióloga atendiendo a paciente - reemplazar imagen" />
+      </div>
+    </section>
+
+    <!-- SOBRE MÍ -->
+    <section id="sobre-mi" class="card" aria-labelledby="sobre-mi-h">
+      <h2 id="sobre-mi-h">Sobre mí</h2>
+      <div class="grid-2">
+        <div>
+          <img src="images/profile-placeholder.jpg" alt="Foto profesional de Dra. Nombre Apellido" style="width:120px;height:120px;border-radius:12px;object-fit:cover" />
+          <!-- EDITAR: foto profile en images/profile.jpg recomendado 400x400 -->
+        </div>
+        <div>
+          <h3><!-- EDITAR: Nombre y credenciales -->Dra. Nombre Apellido, Kinesióloga (Matr. 12345)</h3>
+          <p><!-- EDITAR: Biografía breve -->
+            Soy kinesióloga recibida en la Universidad Ejemplo con más de 10 años de experiencia en rehabilitación, kinesiología respiratoria y readaptación deportiva. Trabajo con un enfoque centrado en la persona, combinando terapia manual, ejercicio terapéutico y educación para el autocuidado.
+          </p>
+          <p><strong>Formación:</strong> Lic. en Kinesiología - Universidad Ejemplo; Cursos en terapia manual y reeducación postural.</p>
+          <p><strong>Coleg.:</strong> Colegio de Kinesiólogos - Matrícula Nº 12345</p>
+          <p><strong>Filosofía:</strong> Empatía, evidencia y plan de tratamiento personalizado para volver a las actividades que te importan.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESPECIALIDADES -->
+    <section id="especialidades" class="card" aria-labelledby="esp-h">
+      <h2 id="esp-h">Especialidades</h2>
+
+      <!-- For each specialidad: title, description (3-4 líneas), problemas, resultado esperado, duración/formato -->
+      <div class="services" role="list">
+        <!-- Example repeated: EDITAR/AGREGAR según corresponda -->
+        <article class="service" role="listitem" aria-labelledby="s1">
+          <div style="flex:1">
+            <h3 id="s1">Kinesiología deportiva</h3>
+            <p>Trabajo con deportistas amateurs y profesionales para prevenir y tratar lesiones, optimizar la movilidad y planificar la readaptación al deporte.</p>
+            <p><strong>Problemas que trata:</strong> distensiones, tendinopatías, esguinces, sobrecarga.</p>
+            <p><strong>Resultado esperado:</strong> reducción del dolor, retorno gradual al entrenamiento, menor riesgo de recidiva.</p>
+            <p><strong>Duración/formato:</strong> 45-60 min. Presencial / Readaptación en cancha.</p>
+          </div>
+          <div class="badge">Deporte</div>
+        </article>
+
+        <article class="service" role="listitem" aria-labelledby="s2">
+          <div style="flex:1">
+            <h3 id="s2">Rehabilitación postural</h3>
+            <p>Enfoque global para corregir patrones posturales y aliviar dolores crónicos de columna mediante ejercicios y terapia manual.</p>
+            <p><strong>Problemas que trata:</strong> dolor lumbar, cervicalgia, hombro doloroso.</p>
+            <p><strong>Resultado esperado:</strong> mejor postura, menor dolor y mayor resistencia a las tareas diarias.</p>
+            <p><strong>Duración/formato:</strong> 45 min. Presencial / Plan de ejercicios para casa.</p>
+          </div>
+          <div class="badge">Postura</div>
+        </article>
+
+        <article class="service" role="listitem" aria-labelledby="s3">
+          <div style="flex:1">
+            <h3 id="s3">Terapia manual</h3>
+            <p>Técnicas manuales para recuperar movilidad articular, reducir tensión muscular y facilitar el proceso de curación.</p>
+            <p><strong>Problemas que trata:</strong> restricciones articulares, contracturas musculares.</p>
+            <p><strong>Resultado esperado:</strong> aumento de la movilidad y alivio del dolor.</p>
+            <p><strong>Duración/formato:</strong> 40-60 min. Presencial.</p>
+          </div>
+          <div class="badge">Manuales</div>
+        </article>
+
+        <article class="service" role="listitem" aria-labelledby="s4">
+          <div style="flex:1">
+            <h3 id="s4">Kinesiología respiratoria</h3>
+            <p>Tratamiento y rehabilitación en patologías respiratorias para mejorar la ventilación, la fuerza respiratoria y la capacidad funcional.</p>
+            <p><strong>Problemas que trata:</strong> asma, EPOC, recuperación post-COVID, bronquiolitis infantil.</p>
+            <p><strong>Resultado esperado:</strong> mejor control respiratorio, menor disnea y mayor tolerancia al esfuerzo.</p>
+            <p><strong>Duración/formato:</strong> 30-45 min. Presencial / Teleconsulta posible.</p>
+          </div>
+          <div class="badge">Respiratoria</div>
+        </article>
+
+        <article class="service" role="listitem" aria-labelledby="s5">
+          <div style="flex:1">
+            <h3 id="s5">Pediátrica</h3>
+            <p>Atención a niños con necesidades de desarrollo motor, retrasos y patologías neuromusculares.</p>
+            <p><strong>Problemas que trata:</strong> retrasos en hitos motores, tortícolis, plagiocefalia.</p>
+            <p><strong>Resultado esperado:</strong> mejora en el control motor y apoyo al desarrollo.</p>
+            <p><strong>Duración/formato:</strong> 30-45 min. Presencial / Sesiones con la familia.</p>
+          </div>
+          <div class="badge">Pediatría</div>
+        </article>
+
+        <article class="service" role="listitem" aria-labelledby="s6">
+          <div style="flex:1">
+            <h3 id="s6">Geriátrica</h3>
+            <p>Rehabilitación dirigida a adultos mayores para preservar la movilidad, el equilibrio y la autonomía.</p>
+            <p><strong>Problemas que trata:</strong> caídas, pérdida de fuerza, artropatías.</p>
+            <p><strong>Resultado esperado:</strong> mayor independencia y prevención de caídas.</p>
+            <p><strong>Duración/formato:</strong> 40-60 min. Presencial / Domicilio opcional.</p>
+          </div>
+          <div class="badge">Adultos mayores</div>
+        </article>
+
+        <article class="service" role="listitem" aria-labelledby="s7">
+          <div style="flex:1">
+            <h3 id="s7">Neurológica</h3>
+            <p>Rehabilitación de afecciones neurológicas buscando recuperar funciones motoras y funcionalidad diaria.</p>
+            <p><strong>Problemas que trata:</strong> ACV, parkinsonismo, lesiones medulares parciales.</p>
+            <p><strong>Resultado esperado:</strong> mejor control motor y adaptación funcional.</p>
+            <p><strong>Duración/formato:</strong> 45-60 min. Presencial / Plan de rehabilitación.</p>
+          </div>
+          <div class="badge">Neurología</div>
+        </article>
+
+        <article class="service" role="listitem" aria-labelledby="s8">
+          <div style="flex:1">
+            <h3 id="s8">Prevención de lesiones y ergonomía</h3>
+            <p>Asesoramiento para prevenir lesiones laborales y deportivas mediante ergonomía y programas de fortalecimiento.</p>
+            <p><strong>Problemas que trata:</strong> molestias por posturas laborales, fatiga recurrente.</p>
+            <p><strong>Resultado esperado:</strong> reducción de molestias y mejoras en el rendimiento laboral/deportivo.</p>
+            <p><strong>Duración/formato:</strong> 30-60 min. Presencial / Evaluación in situ o virtual.</p>
+          </div>
+          <div class="badge">Prevención</div>
+        </article>
+
+        <article class="service" role="listitem" aria-labelledby="s9">
+          <div style="flex:1">
+            <h3 id="s9">Readaptación física</h3>
+            <p>Plan de entrenamiento terapéutico para volver a la actividad tras lesión o cirugía.</p>
+            <p><strong>Problemas que trata:</strong> recuperación post-operatoria, reinserción deportiva.</p>
+            <p><strong>Resultado esperado:</strong> retorno seguro y progresivo a la actividad.</p>
+            <p><strong>Duración/formato:</strong> 45-90 min. Presencial / Entrenamiento guiado.</p>
+          </div>
+          <div class="badge">Readaptación</div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SERVICIOS Y PAQUETES -->
+    <section id="servicios" class="card" aria-labelledby="serv-h">
+      <h2 id="serv-h">Servicios y Paquetes</h2>
+
+      <!-- Tabla de precios sugerida (EDITAR precios) -->
+      <div style="overflow-x:auto;">
+      <table aria-label="Tabla de servicios">
+        <thead>
+          <tr>
+            <th>Servicio</th>
+            <th>Duración típica</th>
+            <th>Precio (AR$)</th>
+            <th>Reserva</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Consulta inicial (evaluación completa)</td>
+            <td>60 min</td>
+            <td><!-- EDITAR precio -->$8.000</td>
+            <td><a class="btn btn-primary" href="#reservas">Reservar</a></td>
+          </tr>
+          <tr>
+            <td>Sesión individual</td>
+            <td>45 min</td>
+            <td><!-- EDITAR precio -->$4.500</td>
+            <td><a class="btn btn-primary" href="#reservas">Reservar</a></td>
+          </tr>
+          <tr>
+            <td>Paquete 10 sesiones</td>
+            <td>10 x 45 min</td>
+            <td><!-- EDITAR precio -->$38.000</td>
+            <td><a class="btn btn-primary" href="#reservas">Reservar</a></td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+
+      <p style="margin-top:12px;color:var(--color-muted)">
+        <!-- NOTA: descuentos y convenios -->Descuentos por paquete y convenios con obras sociales posible según convenio. Consultar condiciones.
+      </p>
+    </section>
+
+    <!-- BENEFICIOS / RESULTADOS -->
+    <section id="beneficios" class="card" aria-labelledby="ben-h">
+      <h2 id="ben-h">Beneficios y resultados</h2>
+      <ul>
+        <li>Alivio del dolor y mejora de la movilidad funcional.</li>
+        <li>Planes personalizados y ejercicios para mantener resultados.</li>
+        <li>Prevención de recaídas y programas de readaptación seguros.</li>
+        <li>Seguimiento cercano y comunicación clara con el paciente.</li>
+      </ul>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section id="testimonios" class="card" aria-labelledby="test-h">
+      <h2 id="test-h">Testimonios</h2>
+      <div class="testimonials">
+        <!-- Testimonio 1 -->
+        <article class="testimonial card" aria-labelledby="t1">
+          <img src="images/testimonial1.jpg" alt="Foto-testimonio Juan" style="width:64px;height:64px;border-radius:8px;object-fit:cover" />
+          <div>
+            <h4 id="t1">Juan P.</h4>
+            <p>"Tras mi lesión de rodilla la recuperación fue integral. Volví a correr sin dolor gracias al seguimiento y plan de ejercicio."</p>
+            <div aria-hidden="true">★★★★★</div>
+          </div>
+        </article>
+
+        <!-- Testimonio 2 -->
+        <article class="testimonial card" aria-labelledby="t2">
+          <img src="images/testimonial2.jpg" alt="Foto-testimonio María" style="width:64px;height:64px;border-radius:8px;object-fit:cover" />
+          <div>
+            <h4 id="t2">María S.</h4>
+            <p>"Atención muy profesional y cálida; la kinesiología respiratoria me ayudó mucho después del COVID."</p>
+            <div aria-hidden="true">★★★★★</div>
+          </div>
+        </article>
+
+        <!-- Testimonio 3 -->
+        <article class="testimonial card" aria-labelledby="t3">
+          <img src="images/testimonial3.jpg" alt="Foto-testimonio Lucas" style="width:64px;height:64px;border-radius:8px;object-fit:cover" />
+          <div>
+            <h4 id="t3">Lucas R.</h4>
+            <p>"Con ejercicios concretos y control de progresión pude volver a entrenar sin molestias."</p>
+            <div aria-hidden="true">★★★★☆</div>
+          </div>
+        </article>
+
+        <!-- Testimonio 4 -->
+        <article class="testimonial card" aria-labelledby="t4">
+          <img src="images/testimonial4.jpg" alt="Foto-testimonio Ana" style="width:64px;height:64px;border-radius:8px;object-fit:cover" />
+          <div>
+            <h4 id="t4">Ana F.</h4>
+            <p>"Excelente trato con los chicos, la terapeuta explicó todo y nos dio ejercicios claros para casa."</p>
+            <div aria-hidden="true">★★★★★</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CASOS DE ÉXITO / ANTES Y DESPUÉS -->
+    <section id="casos" class="card" aria-labelledby="cas-h">
+      <h2 id="cas-h">Casos de éxito</h2>
+
+      <article class="card" aria-labelledby="c1">
+        <h3 id="c1">Caso 1: Recuperación tras rotura de ligamento</h3>
+        <p><strong>Resumen clínico:</strong> Paciente masculino, 28 años, rotura parcial de LCA post-cirugía.</p>
+        <p><strong>Intervención:</strong> Programa de readaptación progresiva 4 meses, trabajo en fuerza, propiocepción y control motor.</p>
+        <p><strong>Resultado:</strong> Recuperación completa para volver al deporte sin dolor, test funcional satisfactorio.</p>
+      </article>
+
+      <article class="card" aria-labelledby="c2">
+        <h3 id="c2">Caso 2: Mejora respiratoria post-COVID</h3>
+        <p><strong>Resumen clínico:</strong> Paciente femenino, 45 años, disnea residual post infección.</p>
+        <p><strong>Intervención:</strong> Sesiones de fisioterapia respiratoria, reentrenamiento al esfuerzo y educación respiratoria.</p>
+        <p><strong>Resultado:</strong> Disminución de la disnea y aumento de la capacidad funcional en 6 semanas.</p>
+      </article>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="card" aria-labelledby="faq-h">
+      <h2 id="faq-h">Preguntas frecuentes</h2>
+      <div>
+        <details><summary>¿Necesito orden médica para consultar?</summary><p>No siempre; muchas consultas se realizan sin orden. Consulte con su obra social para cobertura.</p></details>
+        <details><summary>¿Cómo reservo una cita?</summary><p>Puede reservar por el formulario, llamando o vía WhatsApp. También está disponible el sistema de reservas (Calendly/otro) si se activa.</p></details>
+        <details><summary>¿Aceptan obras sociales?</summary><p>Se aceptan algunas obras sociales y se ofrece factura para reintegro; consultar convenios vigentes.</p></details>
+        <details><summary>¿Hacen atención domiciliaria?</summary><p>Sí, en casos seleccionados y dentro de zonas específicas; consultar disponibilidad y aranceles.</p></details>
+        <details><summary>¿Cuánto dura una sesión típica?</summary><p>Entre 30 y 60 minutos según el tipo de sesión; la consulta inicial suele ser de 60 minutos.</p></details>
+        <details><summary>¿Se puede hacer teleconsulta?</summary><p>Sí, para seguimiento, evaluación inicial básica y programas de ejercicio; no reemplaza valoraciones que requieran examen físico presencial.</p></details>
+        <details><summary>¿Cuál es la política de cancelación?</summary><p>Solicitamos avisar con 24 horas de anticipación para poder reprogramar sin cargo.</p></details>
+        <details><summary>¿Qué tengo que llevar a la primera consulta?</summary><p>Ropa cómoda, estudios previos (si los tiene), y documentación médica.</p></details>
+      </div>
+    </section>
+
+    <!-- BLOG / RECURSOS -->
+    <section id="blog" class="card" aria-labelledby="blog-h">
+      <h2 id="blog-h">Blog / Recursos</h2>
+      <div>
+        <!-- Ejemplos de entradas -->
+        <article>
+          <h3>Cómo preparar tu primera sesión de kinesiología</h3>
+          <p>Resumen: Checklist y consejos prácticos para aprovechar la primera consulta. <em>slug:</em> preparar-primera-consulta</p>
+        </article>
+        <article>
+          <h3>Ejercicios para mejorar la postura en la oficina</h3>
+          <p>Resumen: Rutina breve para reducir dolor lumbar y cervical. <em>slug:</em> ejercicios-postura-oficina</p>
+        </article>
+        <article>
+          <h3>Kinesiología respiratoria: qué esperar después del COVID</h3>
+          <p>Resumen: Estrategias de recuperación respiratoria y reentrenamiento. <em>slug:</em> kinesiologia-respiratoria-post-covid</p>
+        </article>
+      </div>
+
+      <h4>Recomendaciones SEO para el blog</h4>
+      <ul>
+        <li>Usar palabras clave locales y long-tail: "kinesiología en [Ciudad]", "kinesiólogo cerca de mí".</li>
+        <li>Incluir H1 único por página y H2/H3 para subtítulos.</li>
+        <li>Metadatos: meta title ~50–60 chars, meta description ~150–160 chars.</li>
+      </ul>
+    </section>
+
+    <!-- CONTACTO Y UBICACIÓN -->
+    <section id="contacto" class="card" aria-labelledby="contact-h">
+      <h2 id="contact-h">Contacto y ubicación</h2>
+
+      <div class="grid-2">
+        <div>
+          <h3>Datos</h3>
+          <p><strong>Dirección:</strong> <!-- EDITAR: dirección -->Calle Falsa 123, Ciudad, Provincia</p>
+          <p><strong>Teléfono:</strong> <a href="tel:+541112345678">+54 11 1234-5678</a></p>
+          <p><strong>WhatsApp:</strong> <span id="waNumberDisplay">+541112345678</span></p>
+          <p><strong>Email:</strong> <a href="mailto:contacto@tusitio.com">contacto@tusitio.com</a></p>
+          <p><strong>Horarios:</strong> Lun a Vie 9:00-18:00</p>
+        </div>
+
+        <div>
+          <h3>Mapa</h3>
+          <!-- iframe placeholder: EDITAR con embed real de Google Maps o similar -->
+          <iframe src="https://www.google.com/maps/embed?pb=PLACEHOLDER" width="100%" height="200" style="border:0;border-radius:8px;" allowfullscreen="" loading="lazy" title="Mapa del consultorio"></iframe>
+        </div>
+      </div>
+
+      <h3 id="reservas">Reservas</h3>
+      <p>Reservá por formulario o WhatsApp. También podés integrar Calendly u otro sistema de reservas (ver sección técnica más abajo).</p>
+
+      <!-- FORMULARIO DE CONTACTO -->
+      <form id="contactForm" class="card" aria-label="Formulario de contacto" novalidate>
+        <input type="hidden" name="utm_source" id="utm_source" value="" />
+        <label for="nombre">Nombre completo</label>
+        <input id="nombre" name="nombre" type="text" required aria-required="true" placeholder="Ej: María Pérez" />
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required aria-required="true" placeholder="ejemplo@mail.com" />
+        <label for="telefono">Teléfono</label>
+        <input id="telefono" name="telefono" type="tel" placeholder="+54 9 11 1234-5678" />
+        <label for="motivo">Motivo de consulta</label>
+        <select id="motivo" name="motivo" required aria-required="true">
+          <option value="">Seleccionar</option>
+          <option value="dolor">Dolor / Lesión</option>
+          <option value="respiratorio">Kinesiología respiratoria</option>
+          <option value="deporte">Kinesiología deportiva</option>
+          <option value="consulta">Consulta general</option>
+        </select>
+        <label for="preferencia">Preferencia de turno</label>
+        <input id="preferencia" name="preferencia" type="text" placeholder="Mañana / Tarde / Lunes" />
+        <label for="mensaje">Mensaje (opcional)</label>
+        <textarea id="mensaje" name="mensaje" rows="4" placeholder="Agregar datos relevantes"></textarea>
+
+        <!-- RGPD / CONSENTIMIENTO -->
+        <div style="margin:8px 0;">
+          <input id="consent" type="checkbox" required aria-required="true" />
+          <label for="consent">Autorizo el tratamiento de mis datos personales y registro en la historia clínica según la <strong>Política de privacidad</strong>. (Obligatorio)</label>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="submit" class="btn btn-primary">Enviar consulta</button>
+          <button type="button" id="exportCsv" class="btn btn-ghost">Exportar a CSV (pruebas)</button>
+        </div>
+      </form>
+
+      <!-- Política de privacidad breve (modelo) -->
+      <section aria-labelledby="pol-h" style="margin-top:12px;">
+        <h4 id="pol-h">Política de privacidad y consentimiento</h4>
+        <p>
+          <!-- EDITAR: Texto legal modelo -->Al enviar este formulario usted autoriza el tratamiento de sus datos personales para fines de atención médica y seguimiento de la historia clínica conforme a la normativa vigente. Los datos no serán cedidos a terceros sin su consentimiento, salvo obligación legal. Podrá ejercer derechos de acceso, rectificación, oposición y supresión contactando a <a href="mailto:contacto@tusitio.com">contacto@tusitio.com</a>.
+        </p>
+      </section>
+    </section>
+
+    <!-- FOOTER -->
+    <footer role="contentinfo" class="card">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <div>
+          <strong><!-- EDITAR: nombre profesional -->Dra. Nombre Apellido</strong>
+          <p style="margin:4px 0;color:var(--color-muted)">Kinesiología | Matr. 12345</p>
+        </div>
+        <div>
+          <!-- Redes sociales: EDITAR enlaces -->
+          <p>Redes: <a href="#" aria-label="Instagram">Instagram</a> · <a href="#" aria-label="Facebook">Facebook</a></p>
+          <p><a href="#contacto">Contacto</a> · <a href="#pol-h">Política de privacidad</a></p>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:12px;color:var(--color-muted);">© <!-- EDITAR: año -->2025 Dra. Nombre Apellido. Todos los derechos reservados.</div>
+    </footer>
+  </main>
+
+  <!-- ============================
+       SCRIPTS: menu, WA, form, CSV, reservas
+       ============================ -->
+  <script>
+  /* ==================================================
+     EDITAR: Valores editables principal (no eliminar)
+     ================================================== */
+  const CONFIG = {
+    phone: "+541112345678", // EDITAR: número WhatsApp en formato internacional sin espacios
+    waMessage: "Hola, quiero reservar una consulta.", // EDITAR: mensaje por defecto
+    reservasUrl: "#reservas", // EDITAR: link o embed de sistema de reservas
+    googleAnalyticsId: "G-XXXXXXX", // EDITAR: ID GA (sin script)
+  };
+
+  /* ==========================
+     NAV MENU (responsive)
+     ========================== */
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => {
+    const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+    menuBtn.setAttribute('aria-expanded', String(!expanded));
+    // simple toggle
+    if(navLinks.style.display === 'flex'){ navLinks.style.display = 'none'; }
+    else { navLinks.style.display = 'flex'; }
+  });
+
+  /* ==========================
+     WHATSAPP BUTTON (dinámico)
+     ========================== */
+  const waBtn = document.getElementById('btnWhatsApp');
+  const waDisplay = document.getElementById('waNumberDisplay');
+  waDisplay.textContent = CONFIG.phone;
+  waBtn.addEventListener('click', () => {
+    const phone = encodeURIComponent(CONFIG.phone.replace(/\s+/g,'')); // sanitize
+    const text = encodeURIComponent(CONFIG.waMessage);
+    // EDITAR: si usa API de WhatsApp Business, reemplace la URL
+    const waUrl = `https://wa.me/${phone}?text=${text}`;
+    window.open(waUrl, '_blank');
+  });
+
+  /* ==========================
+     AUMENTAR/DISMINUIR TEXTO (accesibilidad)
+     ========================== */
+  const increase = document.getElementById('increaseText');
+  const decrease = document.getElementById('decreaseText');
+  increase.addEventListener('click', () => {
+    const root = document.documentElement;
+    let size = parseFloat(getComputedStyle(root).fontSize);
+    size = Math.min(22, size + 1);
+    root.style.fontSize = size + 'px';
+  });
+  decrease.addEventListener('click', () => {
+    const root = document.documentElement;
+    let size = parseFloat(getComputedStyle(root).fontSize);
+    size = Math.max(12, size - 1);
+    root.style.fontSize = size + 'px';
+  });
+
+  /* ==========================
+     FORM VALIDATION + SUBMIT (client-side)
+     ========================== */
+  const form = document.getElementById('contactForm');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    // Basic validation
+    const nombre = form.nombre.value.trim();
+    const email = form.email.value.trim();
+    const motivo = form.motivo.value;
+    const consent = form.consent.checked;
+    if(!nombre){ alert('Por favor ingrese su nombre.'); form.nombre.focus(); return; }
+    if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ alert('Ingrese un email válido.'); form.email.focus(); return; }
+    if(!motivo){ alert('Seleccione el motivo de consulta.'); form.motivo.focus(); return; }
+    if(!consent){ alert('Debe autorizar el tratamiento de datos.'); form.consent.focus(); return; }
+
+    // Aquí: enviar datos al servidor via fetch / AJAX (placeholder)
+    // Ejemplo de payload para back-end:
+    const payload = {
+      nombre, email, telefono: form.telefono.value.trim(), motivo, preferencia: form.preferencia.value.trim(), mensaje: form.mensaje.value.trim(),
+      utm_source: form.utm_source.value
+    };
+    // Para pruebas, mostramos confirmación y limpiamos form
+    alert('Consulta enviada. Gracias. (Este es un envío de prueba, integrar back-end para producción.)');
+    form.reset();
+
+    // Envío de email de confirmación (plantilla abajo) - backend debe realizar envío real
+    const emailBody = `Hola ${nombre},%0A%0AGracias por contactarse. Recibimos su consulta y nos comunicaremos para confirmar el turno.%0A%0ASaludos,%0ADra. Nombre Apellido`;
+    // Si quisiera abrir el cliente de correo (opcional): window.location.href = 'mailto:'+email+'?subject=Confirmación de consulta&body='+emailBody;
+  });
+
+  /* ==========================
+     EXPORTAR FORM A CSV (cliente-side) - útil para pruebas
+     ========================== */
+  document.getElementById('exportCsv').addEventListener('click', () => {
+    const fields = ['nombre','email','telefono','motivo','preferencia','mensaje'];
+    const data = fields.map(f => `"${(document.getElementById(f)?.value || '').replace(/"/g,'""')}"`);
+    const csv = fields.join(',') + '\n' + data.join(',');
+    const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'contacto_prueba.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+
+  /* ==========================
+     SNIPPET RESERVAS (PLACEHOLDER)
+     ==========================
+     EDITAR: Si usa Calendly u otro sistema, pegar aquí el script de embed.
+     Ejemplo Calendly: <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+     <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+     <a href="" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/tu-usuario'});return false;">Reservar</a>
+  */
+  // Placeholder function para integración de reservas
+  function abrirReservas(){
+    // si CONFIG.reservasUrl es un popup widget, llamar a la función correspondiente
+    window.open(CONFIG.reservasUrl, '_blank');
+  }
+  document.getElementById('btnReservar').addEventListener('click', (e) => { e.preventDefault(); abrirReservas(); });
+
+  /* ==========================
+     INSTRUCCIONES GOOGLE ANALYTICS / SEARCH CONSOLE
+     ==========================
+     - Google Analytics (v4): pegar antes del cierre de </head>:
+       <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
+       <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-XXXXXXX');</script>
+     - Google Search Console: verificar usando meta tag o subir archivo HTML según indicaciones en Search Console.
+     EDITAR: reemplazar CONFIG.googleAnalyticsId con su ID y pegar scripts.
+  */
+
+  </script>
+
+  <!-- =========================
+       SEO / MARKETING (visible para administrador)
+       ========================= -->
+  <section class="container card" aria-hidden="false" style="margin-top:20px;">
+    <h3>SEO y Marketing (instrucciones rápidas)</h3>
+    <p><strong>Meta title (ejemplo):</strong> Kinesiología en [Ciudad] | Dra. Nombre Apellido - Recuperá tu movimiento</p>
+    <p><strong>Meta description (ejemplo):</strong> Kinesiología en [Ciudad]. Rehabilitación, kinesiología respiratoria, deportiva y readaptación. Turnos presenciales y online. Pedí tu turno.</p>
+
+    <h4>12 palabras clave recomendadas</h4>
+    <ol>
+      <li>kinesiología en [Ciudad]</li>
+      <li>kinesiólogo [Ciudad]</li>
+      <li>rehabilitación física [Ciudad]</li>
+      <li>kinesiología respiratoria</li>
+      <li>readaptación deportiva</li>
+      <li>fisioterapia y kinesiología</li>
+      <li>kinesióloga pediátrica</li>
+      <li>prevención de lesiones</li>
+      <li>ergonomía laboral [Ciudad]</li>
+      <li>sesiones de kinesiología a domicilio</li>
+      <li>consulta inicial kinesiología</li>
+      <li>ejercicios para dolor lumbar</li>
+    </ol>
+
+    <h4>Estructura de URLs amigables (ejemplos)</h4>
+    <ul>
+      <li>/servicios/kinesiologia-deportiva</li>
+      <li>/servicios/kinesiologia-respiratoria</li>
+      <li>/blog/como-preparar-primera-consulta</li>
+    </ul>
+
+    <h4>Ejemplos de etiquetas H1 / H2 / H3</h4>
+    <ul>
+      <li>H1: Kinesiología en [Ciudad] - Dra. Nombre Apellido</li>
+      <li>H2: Especialidades en kinesiología</li>
+      <li>H3: ¿Qué incluye la consulta inicial?</li>
+    </ul>
+
+    <h4>Instrucciones para Google Analytics / Search Console</h4>
+    <ol>
+      <li>Crear cuenta en Google Analytics y obtener ID (G-XXXXXXX). Pegar script en &lt;head&gt;.</li>
+      <li>Verificar sitio en Google Search Console (meta tag o archivo HTML).</li>
+      <li>Subir sitemap.xml y robots.txt en el dominio.</li>
+    </ol>
+  </section>
+
+  <!-- =========================
+       TÉCNICO / DESARROLLO: imágenes, tamaños, reemplazo
+       ========================= -->
+  <section class="container card" aria-hidden="false" style="margin-top:20px;">
+    <h3>Técnico / Desarrollo</h3>
+    <ul>
+      <li><strong>Variables CSS:</strong> al principio del &lt;style&gt; (--color-primario, --font-sans, --spacing) para editar look.</li>
+      <li><strong>Reemplazar imágenes:</strong> subir archivos a carpeta <code>images/</code> y editar rutas. Recomendado:
+        <ul>
+          <li>hero: 1600x900 px</li>
+          <li>profile: 400x400 px</li>
+          <li>testimonials: 200x200 px</li>
+          <li>favicon: 32x32 .ico</li>
+        </ul>
+      </li>
+      <li><strong>Fallbacks:</strong> si falta imagen, el elemento muestra fondo gris o puede reemplazarse por un SVG simple (no incluido).</li>
+      <li><strong>JSON-LD:</strong> no eliminar; actualizar con información real (nombre, teléfono, dirección, horarios).</li>
+      <li><strong>Reservas:</strong> pegar el embed de Calendly o sistema elegido en la sección de &lt;script&gt;. Por ejemplo (Calendly):
+        <pre>&lt;link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet"&gt;
+&lt;script src="https://assets.calendly.com/assets/external/widget.js" async&gt;&lt;/script&gt;
+&lt;a href="#" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/tu-usuario'});return false;"&gt;Reservar&lt;/a&gt;</pre>
+      </li>
+    </ul>
+  </section>
+
+  <!-- =========================
+       Extras: Preparación primera sesión, mini-guía imprimible y paleta
+       ========================= -->
+  <section class="container card" aria-hidden="false" style="margin-top:20px;">
+    <h3>Cómo prepararte para la primera sesión</h3>
+    <ol>
+      <li>Usá ropa cómoda que permita movimiento.</li>
+      <li>Llevá estudios e informes médicos previos.</li>
+      <li>Anotá síntomas, fecha de inicio y factores que mejoran/empeoran.</li>
+      <li>Llegá 10 minutos antes para completar formulario si es necesario.</li>
+      <li>Traé calzado cómodo para evaluaciones de marcha/equilibrio.</li>
+      <li>Informá alergias, medicación y antecedentes relevantes.</li>
+    </ol>
+
+    <h3>Mini-guía imprimible: "Preparación de la consulta inicial"</h3>
+    <p>Texto listo para convertir a PDF (copiar y pegar en Word/PDF):</p>
+    <pre>
+Preparación de la consulta inicial - Kinesiología
+
+1. Documentación: DNI, estudios previos (informe médico, estudios de imágenes).
+2. Ropa: cómoda y que permita movimiento (short/shorts para evaluación en extremidades inferiores).
+3. Síntomas: anotar cuándo comenzaron, cómo evolucionaron, qué los mejora o empeora.
+4. Medicación y alergias: traer listado actualizado.
+5. Objetivos: pensar en metas a corto y largo plazo para compartir con el profesional.
+6. Contacto: número telefónico y persona de contacto en caso de emergencia.
+
+(Agregar logo y datos del consultorio)
+    </pre>
+  </section>
+
+  <section class="container card" aria-hidden="false" style="margin-top:20px;">
+    <h3>Paleta de colores sugerida (3 colores)</h3>
+    <ul>
+      <li><strong>Primario:</strong> #6AA4BF (usos: botones principales, links)</li>
+      <li><strong>Secundario:</strong> #F6F9FB (fondo y tarjetas)</li>
+      <li><strong>Accent:</strong> #88C0D0 (badges, highlights)</li>
+    </ul>
+
+    <h3>3 Slogans / Claims (variaciones)</h3>
+    <ol>
+      <li><strong>Corto:</strong> Recuperá tu movimiento.</li>
+      <li><strong>Medio:</strong> Kinesiología personalizada para volver a lo que te gusta hacer.</li>
+      <li><strong>Largo:</strong> Atención integral en kinesiología: evaluación, tratamiento y readaptación para una recuperación segura y sostenida.</li>
+    </ol>
+
+    <h3>3 microtextos para redes sociales</h3>
+    <ol>
+      <li>"¿Dolor que no te deja vivir? Pedí turno y recuperá tu calidad de vida. 📲"</li>
+      <li>"Kinesiología respiratoria post-COVID: ejercicios y acompañamiento. Consultanos. 💨"</li>
+      <li>"Paquetes de 10 sesiones con seguimiento personalizado. Consultá aranceles y convenios. ✅"</li>
+    </ol>
+  </section>
+
+  <!-- =========================
+       Checklist final para publicar (12 pasos)
+       ========================= -->
+  <section class="container card" aria-hidden="false" style="margin-top:20px;">
+    <h3>Checklist (12 pasos) antes de publicar</h3>
+    <ol>
+      <li>Reemplazar textos: nombre, credenciales y biografía.</li>
+      <li>Subir y reemplazar imágenes en carpeta <code>images/</code> (hero, profile, testimonios).</li>
+      <li>Cambiar favicon por uno propio.</li>
+      <li>Editar JSON-LD con datos reales (teléfono, dirección, horarios).</li>
+      <li>Configurar sistema de reservas y pegar script (Calendly u otro).</li>
+      <li>Configurar Google Analytics (pegar ID y script) y verificar Search Console.</li>
+      <li>Probar formulario: integrar endpoint de back-end o servicio de email transactional.</li>
+      <li>Configurar políticas de privacidad y texto legal según normativa local.</li>
+      <li>Revisar contraste y accesibilidad (herramientas como Lighthouse o WAVE).</li>
+      <li>Probar en móvil y escritorio (responsive).</li>
+      <li>Subir sitemap.xml y robots.txt al hosting.</li>
+      <li>Instalar certificado SSL (HTTPS) y comprobar enlaces y recursos externos.</li>
+    </ol>
+  </section>
+
+  <!-- =========================
+       Instrucciones bilingüe
+       ========================= -->
+  <section class="container card" aria-hidden="false" style="margin-top:20px;">
+    <h3>Instrucciones para versión bilingüe (ES/EN)</h3>
+    <p>Duplicar las páginas/strings que se muestran y marcar el atributo <code>lang="en"</code> en la versión en inglés. Recomendado mantener URLs separadas: <code>/en/</code> para inglés. Traducir también metadatos, JSON-LD y alt texts.</p>
+  </section>
+
+  <!-- =========================
+       Plantilla de email de confirmación (para backend)
+       ========================= -->
+  <section class="container card" aria-hidden="false" style="margin-top:20px;">
+    <h3>Plantilla email de confirmación de cita</h3>
+    <pre>
+Asunto: Confirmación de turno - Dra. Nombre Apellido
+
+Hola {NOMBRE},
+
+Gracias por reservar tu turno. Te confirmamos la cita:
+- Fecha y hora: {FECHA_HORA}
+- Lugar: Calle Falsa 123, Ciudad
+- Profesional: Dra. Nombre Apellido
+
+Recomendaciones:
+- Traer ropa cómoda y estudios pertinentes.
+- Llegar 10 minutos antes.
+
+Si necesitás modificar o cancelar, respondé a este mail o escribí al WhatsApp {TELEFONO}.
+
+Saludos cordiales,
+Dra. Nombre Apellido
+    </pre>
+  </section>
+
+  <!-- =========================
+       Nota final (edición segura)
+       ========================= -->
+  <section class="container card" aria-hidden="false" style="margin-top:20px;">
+    <h3>Notas importantes de edición</h3>
+    <ul>
+      <li>No eliminar los bloques JSON-LD; actualizarlos con datos reales.</li>
+      <li>Los scripts de Google Analytics y Calendly deben pegarse en el &lt;head&gt; o donde se indica y verificar que no haya conflicto con políticas CORS.</li>
+      <li>Reemplazar testimonios ficticios por testimonios reales y autorizados por escrito.</li>
+      <li>Evitar cambiar los IDs del formulario (<code>contactForm</code>) si se integra con back-end existente.</li>
+    </ul>
+  </section>
+
+</body>
+</html>
